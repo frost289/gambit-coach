@@ -14,6 +14,10 @@ android {
         versionName = "1.0.0"
     }
 
+    packaging {
+        resources.excludes += setOf("META-INF/spring.schemas", "META-INF/spring.handlers", "META-INF/spring.tooling")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

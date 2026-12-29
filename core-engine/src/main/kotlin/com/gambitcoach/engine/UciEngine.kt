@@ -49,6 +49,20 @@ class UciEngine(private val process: Process) {
         process.destroy()
     }
 
+    companion object {
+        fun parseInfoStatic(line: String): UciInfo? {
+            val parts = line.split(Regex("\\s+"))
+            val depth = parts.indexOf("depth").takeIf { it >= 0 }?.let { parts.getOrNull(it + 1)?.toIntOrNull() } ?: 0
+            val scoreIndex = parts.indexOf("cp")
+            val mateIndex = parts.indexOf("mate")
+            val score = if (scoreIndex >= 0) parts.getOrNull(scoreIndex + 1)?.toIntOrNull() ?: 0 else 0
+            val mate = if (mateIndex >= 0) parts.getOrNull(mateIndex + 1)?.toIntOrNull() else null
+            val pvIndex = parts.indexOf("pv")
+            val pv = if (pvIndex >= 0) parts.drop(pvIndex + 1) else emptyList()
+            return UciInfo(depth, score, mate, pv)
+        }
+    }
+
     private fun parseInfo(line: String): UciInfo? {
         val parts = line.split(Regex("\\s+"))
         val depth = parts.indexOf("depth").takeIf { it >= 0 }?.let { parts.getOrNull(it + 1)?.toIntOrNull() } ?: 0

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-30
+
+### Added
+- Real legal SAN replay and FEN/UCI position generation
+- Tactical puzzle generation from mistakes and blunders
+- Desktop text-to-speech readout
+- Android native TextToSpeech
+- Android arm64 Stockfish asset packaging and runtime extraction
+- Official SF19 Windows and Android assets staged
+- Windows MSI/EXE packaging script
+
 ## [1.0.0] - 2026-12-30
 
 ### Added

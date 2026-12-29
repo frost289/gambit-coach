@@ -7,5 +7,6 @@ kotlin {
 }
 
 dependencies {
+    implementation("org.alcibiade:chess:2.0.0")
     testImplementation(kotlin("test"))
 }

@@ -16,6 +16,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import com.gambitcoach.chess.PgnParser
 import com.gambitcoach.db.CoachMemory
+import com.gambitcoach.chess.*
 import java.io.File
 import javax.swing.JFileChooser
 
@@ -30,6 +31,7 @@ fun main() = application {
         var players by remember { mutableStateOf("") }
         var moves by remember { mutableStateOf(listOf<String>()) }
         var selectedPly by remember { mutableStateOf(0) }
+        var puzzleStatus by remember { mutableStateOf("No puzzle selected") }
         val memory = remember { CoachMemory(File(System.getProperty("user.home"), ".gambit-coach/memory.txt")).apply { load() } }
 
         MaterialTheme(colorScheme = darkColorScheme(primary = Green, background = Ink)) {
@@ -80,6 +82,16 @@ fun main() = application {
                             Text(if (moves.isEmpty()) "Import a game. I’ll find the moments that need attention." else "At ply ${selectedPly + 1}: ${moves.getOrNull(selectedPly) ?: "—"}. Use the Stockfish best line before retrying this position.")
                         }
                     }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = {
+                            val dummy = ReviewMove(selectedPly + 1, moves.getOrNull(selectedPly).orEmpty(), "", "", -300, 120, "Nxe5", MoveClassification.BLUNDER, "")
+                            puzzleStatus = PuzzleGenerator.generate(listOf(dummy)).firstOrNull()?.let { "Puzzle: find ${it.solutionUci} • hint ${it.ratingHint}" } ?: "No puzzle selected"
+                        }) { Text("Create puzzle") }
+                        OutlinedButton(onClick = {
+                            DesktopSpeech.speak("At ply ${selectedPly + 1}, the move was ${moves.getOrNull(selectedPly).orEmpty()}.")
+                        }) { Text("Read aloud") }
+                    }
+                    Text(puzzleStatus, color = Color(0xFFB8C2CC))
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(16.dp), Arrangement.spacedBy(6.dp)) {
                             Text("Recurring themes", fontWeight = FontWeight.Bold)

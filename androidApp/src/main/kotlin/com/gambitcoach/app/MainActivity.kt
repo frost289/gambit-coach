@@ -2,6 +2,7 @@ package com.gambitcoach.app
 
 import android.app.Activity
 import android.content.Intent
+import android.speech.tts.TextToSpeech
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -13,9 +14,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
+    private var tts: TextToSpeech? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        tts = TextToSpeech(this, this)
         setContent {
             var status by remember { mutableStateOf("Ready for a new review") }
             val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -34,11 +38,24 @@ class MainActivity : ComponentActivity() {
                             putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("text/plain", "application/x-chess-pgn"))
                         })
                     }) { Text("Import PGN") }
-                    OutlinedButton(onClick = { status = "Stockfish SF19 setup is required on Android" }) {
+                    OutlinedButton(onClick = {
+                        val engine = StockfishAssetLauncher.prepare(this)
+                        status = if (engine.exists()) "Stockfish SF19 ready at ${engine.absolutePath}" else "No Stockfish native binary for this CPU"
+                        tts?.speak("Import a game and I will review it with Stockfish.", TextToSpeech.QUEUE_FLUSH, null, "coach")
+                    }) {
                         Text("Analyze with Stockfish")
                     }
                 }
             }
         }
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) tts?.language = java.util.Locale.UK
+    }
+
+    override fun onDestroy() {
+        tts?.shutdown()
+        super.onDestroy()
     }
 }
