@@ -28,7 +28,9 @@ class PgnParser {
             .filterNot { it matches Regex("^\\d+\\.$") }
             .filterNot { it matches Regex("^\\d+\\.{2,3}$") }
             .filterNot { it in setOf("1-0", "0-1", "1/2-1/2", "*") }
-            .map { token -> Move(token.trimEnd(',', ';')) }
+            .map { token ->
+                Move(token.trimEnd(',', ';').replace(Regex("\\$[0-9]+$"), ""))
+            }
 
         val result = headers["Result"]
             ?: pieces.lastOrNull { it in setOf("1-0", "0-1", "1/2-1/2", "*") }
