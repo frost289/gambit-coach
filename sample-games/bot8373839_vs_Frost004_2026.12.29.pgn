@@ -1,0 +1,22 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.29"]
+[Round "?"]
+[White "bot8373839"]
+[Black "Frost004"]
+[Result "1-0"]
+[TimeControl "180"]
+[WhiteElo "121"]
+[BlackElo "100"]
+[Termination "bot8373839 won on time"]
+[ECO "C25"]
+[EndTime "16:29:53 GMT+0000"]
+[Link "https://www.chess.com/game/live/191201758414?move=0"]
+
+1. e4 e5 2. Nc3 Bc5 3. Nf3 Na6 4. Nxe5 f6 5. Ng4 Nh6 6. Nxh6 gxh6 7. Bc4 Ke7 8.
+O-O d6 9. e5 dxe5 10. Re1 Nb4 11. Nd5+ Ke6 12. Nf4+ Kf5 13. Nd3 Nc6 14. Nxc5 e4
+15. g4+ Kf4 16. d3+ e3 17. Ne6+ Ke5 18. Nxd8 Rxd8 19. Rxe3+ Kf4 20. Qf3+ Kg5 21.
+Re8+ Kg6 22. Rxd8 Nxd8 23. d4 Ne6 24. Bd3+ Kf7 25. d5 Nd4 26. Be3 Nxf3+ 27. Kg2
+Nd2 28. Re1 Bxg4 29. Bxd2 Re8 30. Bb5 c6 31. Bc4 b5 32. dxc6+ bxc4 33. Rxe8 Kxe8
+34. c7 Kd7 35. h3 Be6 36. f4 Kxc7 37. Kf3 Bc8 38. Ba5+ Kc6 39. b3 Kb5 40. Bc7
+Kc6 41. Bd8 Kd7 42. Bxf6 Ke6 43. Be5 1-0
